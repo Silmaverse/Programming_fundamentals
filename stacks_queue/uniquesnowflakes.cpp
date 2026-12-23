@@ -7,14 +7,22 @@ int main(){
   cin>>t;
   while (t--){
    set<int>st;
+   queue<int>qp;
    int n;
    cin>>n;
+   int ans=0;
     for(int i=0;i<n;i++){
       int x;
-      cin>>x;  
-      st.insert(x);  
+      cin>>x;
+      while(st.count(x)){
+        st.erase(qp.front());
+        qp.pop();
+      }
+      st.insert(x);
+      qp.push(x);
+      ans=max(ans,(int)qp.size());
     }
-    cout<<st.size()<<"\n";
+    cout<<ans<<"\n";
   }
   return 0; 
 }
